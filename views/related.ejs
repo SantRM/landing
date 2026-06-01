@@ -1,0 +1,76 @@
+<%- include("partials/head", { pageTitle }) %>
+<%- include("partials/nav") %>
+
+    <main>
+      <section class="related-hero" aria-label="Contenidos relacionados">
+        <div class="related-hero-copy reveal">
+          <p class="eyebrow">Contenidos relacionados</p>
+          <h1>Otras formas de seguir el recorrido.</h1>
+          <p>
+            Aquí vivirán los infogramas y reels que amplían la mirada sobre el origen del oro, su preparación y el gesto artesanal que lo convierte en joya.
+          </p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-label="Infogramas">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Infogramas</p>
+          <h2>Lecturas visuales del proceso.</h2>
+        </div>
+        <div class="media-grid two-columns">
+          <% relatedContent.infograms.forEach((item) => { %>
+            <article class="media-card reveal" id="<%= item.id %>">
+              <% if (item.image) { %>
+                <img src="<%= item.image %>" alt="<%= item.title %>">
+              <% } else { %>
+                <div class="media-placeholder">
+                  <span><%= item.title %></span>
+                  <small>PNG</small>
+                </div>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="related-section" aria-label="Reels">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Reel</p>
+          <h2>Un fragmento breve del recorrido.</h2>
+        </div>
+        <div class="media-grid reels-grid">
+          <% relatedContent.reels.forEach((item) => { %>
+            <article class="media-card reel-card <%= item.type === "tiktok" ? "tiktok-card" : "" %> reveal" id="<%= item.id %>">
+              <% if (item.type === "tiktok") { %>
+                <blockquote class="tiktok-embed" cite="<%= item.citeUrl %>" data-video-id="<%= item.videoId %>">
+                  <section>
+                    <a target="_blank" title="<%= item.author %>" href="<%= item.authorUrl %>"><%= item.author %></a>
+                    <p><%= item.text %></p>
+                    <a target="_blank" title="<%= item.musicTitle %>" href="<%= item.musicUrl %>">♬ <%= item.musicTitle %></a>
+                  </section>
+                </blockquote>
+              <% } else if (item.embedUrl) { %>
+                <iframe src="<%= item.embedUrl %>" title="<%= item.title %>" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+              <% } else { %>
+                <div class="media-placeholder vertical">
+                  <span><%= item.title %></span>
+                  <small>9:16</small>
+                </div>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="return-strip reveal" aria-label="Volver">
+        <a class="button secondary" href="/">Volver al inicio</a>
+      </section>
+    </main>
+
+<%- include("partials/social") %>
+    <% if (relatedContent.reels.some((item) => item.type === "tiktok")) { %>
+      <script async src="https://www.tiktok.com/embed.js"></script>
+    <% } %>
+    <script src="/scripts/site.js?v=<%= assetVersion %>"></script>
+  </body>
+</html>

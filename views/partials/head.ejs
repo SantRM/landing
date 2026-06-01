@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= site.description %>">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/styles/site.css?v=<%= assetVersion %>">
+  </head>
+  <body<% if (typeof bodyClass !== "undefined" && bodyClass) { %> class="<%= bodyClass %>"<% } %>>

@@ -1,0 +1,93 @@
+<%- include("partials/head", { pageTitle, bodyClass: "landing-page" }) %>
+<%- include("partials/nav") %>
+
+    <main>
+      <section class="hero" aria-label="Presentación MOONREAL" data-scroll-section>
+        <img class="hero-image" src="/images/origin-gold.png" alt="Oro en bruto en un paisaje de agua y piedra">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Joyería artesanal</p>
+          <h1 class="hero-logo-title">
+            <span>MOONREAL</span>
+            <img src="/uploads/logo2.PNG" alt="MOONREAL">
+          </h1>
+          <p><%= site.tagline %></p>
+          <a class="button primary" href="#recorrido">Seguir el recorrido</a>
+        </div>
+        <div class="scroll-cue" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="intro-band" aria-label="Idea central" data-scroll-section>
+        <div class="intro-copy reveal">
+          <p class="eyebrow">Materia, oficio y memoria</p>
+          <h2>El valor del oro se construye antes de la vitrina.</h2>
+        </div>
+        <div class="intro-text reveal">
+          <p>
+            Esta experiencia sigue el camino del oro desde su origen mineral hasta su transformación artesanal. Cada paso muestra que una joya no solo adquiere valor por el material, sino por el tiempo, el cuidado y el significado que se incorporan en su forma.
+          </p>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Resumen visual">
+        <% metrics.forEach((metric) => { %>
+          <article class="metric reveal">
+            <strong><%= metric.value %></strong>
+            <span><%= metric.label %></span>
+          </article>
+        <% }) %>
+      </section>
+
+      <section id="recorrido" class="story" aria-label="Recorrido del oro">
+        <% chapters.forEach((chapter, index) => { %>
+          <article class="story-panel <%= index % 2 === 1 ? "is-reversed" : "" %>" id="<%= chapter.anchor %>" data-scroll-section>
+            <div class="story-visual reveal">
+              <img src="<%= chapter.image %>" alt="<%= chapter.alt %>">
+            </div>
+            <div class="story-copy reveal">
+              <p class="chapter-number"><%= chapter.number %></p>
+              <p class="eyebrow"><%= chapter.kicker %></p>
+              <h2><%= chapter.title %></h2>
+              <p><%= chapter.body %></p>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+
+      <section id="documental" class="documentary" aria-label="Documental" data-scroll-section>
+        <div class="documentary-copy reveal">
+          <p class="eyebrow">Relato audiovisual</p>
+          <h2>Una mirada completa al viaje del oro.</h2>
+          <p>
+            El documental reunirá la extracción, la preparación del material y el trabajo artesanal para mostrar cómo el valor se va formando antes de que la pieza llegue a quien la lleva.
+          </p>
+        </div>
+        <div id="youtube-documental" class="video-stage reveal">
+          <% if (youtubeDocumentaryUrl) { %>
+            <iframe src="<%= youtubeDocumentaryUrl %>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <% } else { %>
+            <div class="video-placeholder">
+              <span>Documental</span>
+              <p>Este espacio está reservado para el video principal.</p>
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="landing-final" aria-label="Cierre MOONREAL" data-scroll-section>
+        <div class="related-bridge" aria-label="Contenidos relacionados">
+          <div class="reveal">
+            <p class="eyebrow">Más capas del relato</p>
+            <h2>Explora piezas visuales complementarias.</h2>
+          </div>
+          <a class="button secondary reveal" href="/contenidos-relacionados">Ver contenidos relacionados</a>
+        </div>
+
+<%- include("partials/social") %>
+      </section>
+    </main>
+    <script src="/scripts/site.js?v=<%= assetVersion %>"></script>
+  </body>
+</html>

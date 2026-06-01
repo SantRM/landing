@@ -1,0 +1,13 @@
+    <section class="social-signature" aria-label="Redes sociales"<% if (typeof scrollSection !== "undefined" && scrollSection) { %> data-scroll-section<% } %>>
+      <div>
+        <img class="closing-logo" src="/uploads/logo2.PNG" alt="MOONREAL">
+        <h2>La historia queda en la pieza.</h2>
+      </div>
+      <div class="social-links">
+        <% socialLinks.forEach((social) => { %>
+          <a href="<%= social.url %>" aria-label="<%= social.name %>" target="_blank" rel="noreferrer">
+            <i class="<%= social.icon %>" aria-hidden="true"></i>
+          </a>
+        <% }) %>
+      </div>
+    </section>
